@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --primary: #0E0E0E;
+  --secondary: #858699;
+  --background: #ffffff;
+  --foreground: #000000;
+  --border-color: #929292;
+  --font-family: 'Roobert TRIAL', sans-serif;
+}
