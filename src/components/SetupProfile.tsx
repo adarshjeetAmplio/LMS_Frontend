@@ -139,14 +139,6 @@ export default function SetupProfile() {
       navigate('/uploadKYCDoc');
     }
 
-
-
-
-
-    // console.log("Form Submitted:", dataToSubmit);
-
-    // You can send `dataToSubmit` to backend here
-    // Example: await fetch('/api/setup-profile', { method: 'POST', body: JSON.stringify(dataToSubmit) });
   };
 
   return (

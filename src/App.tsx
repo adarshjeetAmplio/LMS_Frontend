@@ -12,9 +12,10 @@ import ApplyLoan from "./components/ApplyLoan";
 import { AuthProvider } from './context/borrower-context';
 import { useState } from "react";
 import WaitingScreen from "./components/WaitingScreen";
+import Repayment from "./components/Repayment";
 function App() {
-  const [contextEmail, setContextEmail] = useState("");
-  const [contextMobile, setContextMobile] = useState("");
+  // const [contextEmail, setContextEmail] = useState("");
+  const [_contextMobile, setContextMobile] = useState("");
   const [contextIdentifier, setContextIdentifier] = useState("");
   return (
     <BrowserRouter>
@@ -32,6 +33,7 @@ function App() {
           <Route path="/adminDashboard" element={<AdminDashboard />} />
           <Route path="/applyLoan" element={<ApplyLoan />} />
           <Route path="/approvalPending" element={<WaitingScreen />} />
+          <Route path="/repayment" element={<Repayment />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

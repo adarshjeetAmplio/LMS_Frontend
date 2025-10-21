@@ -70,42 +70,6 @@ export default function Login({ setContextIdentifier }: LoginProps) {
     } 
 
   };
-  // const handleLogin = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-
-  //   if (!loginIdentifier) return alert("Please enter email or phone");
-
-  //   // let payload: { email?: string; mobile?: string } = {};
-    
-    
-    
-  //   if (!isEmail(loginIdentifier) && !isPhone(loginIdentifier)) {
-  //     return toast.error("Invalid Email or Phone Number")
-  //   }
-    
-  //   setContextIdentifier(loginIdentifier);
-  //   // console.log("Payload to send:", payload);
-
-  //   const otpResponse = await login(loginIdentifier);
-  //   // console.log("OTP Response:", otpResponse);
-  //   if (otpResponse.success) {
-  //     toast.success("OTP sent successfully!");
-  //     // Navigate to OTP form page using react-router so App state persists
-  //     navigate('/otpForm');
-  //   } else {
-  //     toast.error(otpResponse.message || "Failed to send OTP. Please try again.");
-  //   }
-
-  //   // send to backend
-  //   // fetch("/api/login", {
-  //   //   method: "POST",
-  //   //   headers: { "Content-Type": "application/json" },
-  //   //   body: JSON.stringify(payload),
-  //   // })
-  //   //   .then((res) => res.json())
-  //   //   .then((data) => console.log(data))
-  //   //   .catch((err) => console.error(err));
-  // };
 
 
   const handleGoogleLogin = () => {

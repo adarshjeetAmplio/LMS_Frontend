@@ -1,264 +1,3 @@
-// // components/LoanForm.tsx
-// "use client";
-
-// import { useState } from "react";
-// import { Input } from "@/components/ui/input";
-// import { Button } from "@/components/ui/button";
-// import { Label } from "@/components/ui/label";
-// import { ChevronDown } from "lucide-react";
-// import {
-//   Select,
-//   SelectContent,
-//   SelectItem,
-//   SelectTrigger,
-//   SelectValue,
-// } from "@/components/ui/select";
-// import Sidebar from "@/components/Sidebar";
-// import { cn } from "@/lib/utils";
-
-// const repaymentTerm = [
-//   "6",
-//   "12",
-//   "18",
-//   "24",
-//   "36",
-//   "48"
-// ]
-
-// const typeOfLoan = [
-//   {type: "Personal Loan", rate:"15"},
-//   {type: "Home Loan", rate:"8"},
-//   {type: "Gold Loan", rate:"12"},
-//   {type: "Vehicle Loan", rate:"10"},
-// ]
-
-// export default function ApplyLoan() {
-
-//   const [loanAmount, setLoanAmount] = useState("");
-//   const [purpose, setPurpose] = useState({type:"", rate:""});
-//   const [repayment, setRepayment] = useState("");
-
-//   const [isOpen, setIsOpen] = useState(false);
-//   const [isLoanTypeOpen, setIsLoanTypeOpen] = useState(false);
-//   const [isStepOne, setIsStepOne] = useState(true);
-//   const [errors, setErrors] = useState<Record<string, string>>({});
-
-//   const [formData, setFormData] = useState({
-//     loanAmount: "",
-//     repaymentTerm: "",
-//     purpose: "",
-//     interestRate: "",
-//   });
-
-
-//   const handleSubmit = (e: React.FormEvent) => {
-//     e.preventDefault();
-//     console.log(formData);
-//     // Navigate to Step 2 or trigger further actions
-//   };
-
-//   return (
-//     <div className="w-full mx-auto flex">
-//       {/* Step Indicator */}
-//       <Sidebar />
-
-//       <div className="flex-grow p-6 bg-white">
-//         {/* Header */}
-//         <div className="flex justify-between items-center">
-//           <div className="flex flex-col">
-//             <h1 className="text-2xl font-bold mb-2">Hi Divyanshu</h1>
-//             <p>Welcome back, here’s your loan overview</p>
-//           </div>
-//           <div className="p-1 rounded-[150px] flex items-center space-x-2 min-w-[200px] bg-[#F9FAFB]">
-//             <h1 className="rounded-full text-white bg-black p-2 m-[2px]">DG</h1>
-//             <p>Divanshu Garg</p>
-//           </div>
-//         </div>
-
-//         <div className="flex flex-col h-24 w-full mt-2">
-//           <div className="flex w-1/2 ml-8">
-//             <div className="flex flex-col">
-//               <div className={cn("w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm mr-[-2px] z-10",
-      
-//               )}>
-//                 1
-//               </div>
-//               <div className="flex flex-col flex-nowrap">
-//                 <h3 className="font-bold text-lg">Step 1</h3>
-//                 <p>Loan Details</p>
-//               </div>
-//             </div>
-//             <div className={cn("h-[1px] flex-1 border border-gray-200 mt-4 ml-[-58px] z-0",
-//               isStepOne? "" :"border border-black",
-//             )
-//             }></div>
-//             <div className="flex flex-col">
-//               <div className={cn("w-8 h-8 rounded-full bg-white text- border border-black flex items-center justify-center text-sm mr-[-2px] z-10",
-//                 isStepOne?"":"bg-black text-white"
-//               )}>
-//                 2
-//               </div>
-//               <div>
-//                 <h3 className="font-bold text-lg">Step 2</h3>
-//                 <p>Review & Submit</p>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-
-//         {/* Form */}
-
-//         { isStepOne ? 
-//         (
-//         <form onSubmit={handleSubmit} className="space-y-6 w-full">
-//           {/* Loan Amount */}
-//           <div className="flex space-x-8 w-full">
-//             <div className="space-y-2 flex flex-col rounded-xl p-2 border border-black w-1/2">
-//               <Label className="text-xs text-[#858699] p-0 m-0" htmlFor="loan">
-//                 Loan Amount (Rs.)
-//               </Label>
-
-//               <Input
-//                 className="text-base border-none focus-visible:ring-0 focus-visible:ring-offset-0 focus:outline-none shadow-none p-0 m-0 text-[#0E0E0C] text-[16px]"
-//                 id="loan"
-//                 type="text"
-//                 placeholder="Enter amount"
-//                 value={formData.loanAmount}
-//                 onChange={(e) => setFormData({...formData, loanAmount:e.target.value})}
-//               />
-//             </div>
-//             <div className="relative space-y-1 flex flex-col rounded-xl p-2 border bg-white w-1/2 h-15">
-//               <Label className="text-xs">Repayment term</Label>
-//               <div
-//                 onClick={() => setIsOpen(!isOpen)}
-//                 className="flex justify-between items-center cursor-pointer text-base "
-//               >
-//                 <span className="text-[var(--primary)]">
-//                   {`${repayment} Months` || "Choose Repayment term"}
-//                 </span>
-//                 <ChevronDown size={18} className="text-gray-500" />
-//               </div>
-
-//               {isOpen && (
-//                 <div className="absolute top-full left-0 right-0 mt-2 bg-white border rounded-lg shadow-md max-h-48 overflow-y-auto z-10">
-//                   {repaymentTerm.map((rpTerm) => (
-//                     <div
-//                       key={rpTerm}
-//                       onClick={() => {
-//                         setFormData({...formData, repaymentTerm: rpTerm});
-//                         setIsOpen(false);
-//                       }}
-//                       className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer"
-//                     >
-//                       {rpTerm} Months
-//                     </div>
-//                   ))}
-//                 </div>
-//               )}
-//               {errors.state && (
-//                 <p className="text-red-500 text-xs">{errors.state}</p>
-//               )}
-//             </div>
-//           </div>
-
-//           <div className="relative space-y-1 flex flex-col rounded-xl p-2 border bg-white h-15">
-//               <Label className="text-xs">Purpose</Label>
-//               <div
-//                 onClick={() => setIsLoanTypeOpen(!isLoanTypeOpen)}
-//                 className="flex justify-between items-center cursor-pointer text-base "
-//               >
-//                 <span className="text-[var(--primary)]">
-//                   {`${purpose.type}` || "Choose Purpose Of Loan"}
-//                 </span>
-//                 <ChevronDown size={18} className="text-gray-500" />
-//               </div>
-
-//               {isLoanTypeOpen && (
-//                 <div className="absolute top-full left-0 right-0 bg-white border mt-1 rounded-lg shadow-md max-h-48 overflow-y-auto z-10">
-//                   {typeOfLoan.map((loantype) => (
-//                     <div
-//                       key={loantype.type}
-//                       onClick={() => {
-//                         setPurpose(loantype);
-//                         setFormData({...formData, purpose: loantype.type, interestRate: loantype.rate })
-//                         setIsLoanTypeOpen(false);
-//                       }}
-//                       className="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer"
-//                     >
-//                       {loantype.type}
-//                     </div>
-//                   ))}
-//                 </div>
-//               )}
-//               {errors.state && (
-//                 <p className="text-red-500 text-xs">{errors.state}</p>
-//               )}
-//             </div>
-
-//           {/* Next Button */}
-//           <Button
-//             size={"lg"}
-//             type="submit"
-//             className="bg-black text-white hover:bg-gray-800 w-32 p-6"
-//             onClick={()=> setIsStepOne(false)}
-//           >
-//             Next
-//           </Button>
-//         </form>
-//         ): 
-//         <>
-//         <div className="w-full border border-gray-200 rounded-lg shadow-xl m-4 mr-10">
-//           <div className="p-4 flex justify-between items-center flex-wrap">
-//             <div className="min-w-32">
-//               <h3 className="font-bold text-lg">₹{formData.loanAmount}</h3>
-//               <p className="text-[var(--secondary)]">Loan Amount</p>
-//             </div>
-//             <div className="min-w-32">
-//               <h3 className="font-bold text-lg">{formData.repaymentTerm} Months</h3>
-//               <p className="text-[var(--secondary)]">Repayment Term</p>
-//             </div>
-//             <div className="min-w-32">
-//               <h3 className="font-bold text-lg">{formData.purpose}</h3>
-//               <p className="text-[var(--secondary)]">Purpose</p>
-//             </div>
-//             <div className="min-w-32">
-//               <h3 className="font-bold text-lg">{formData.interestRate}%</h3>
-//               <p className="text-[var(--secondary)]">Interest Rate</p>
-//             </div>
-//           </div>
-//           <div className="flex bg-[#1E83FF0D] justify-between p-2 px-6">
-//               <span className="text-[#1E83FF]">Estimated Monthly Payment</span>
-//               <span className="text-black">₹40,000</span>
-//           </div>
-
-//         </div>
-//           <div className="flex justify-between p-4">
-//             <Button
-//               size={"lg"}
-//               className="bg-gray-100 hover:bg-gray-200 p-6"
-//               onClick={()=> setIsStepOne(true)}
-//             >
-//               Previous</Button>
-//             <Button
-//               size={"lg"}
-//               className="bg-black text-white px-4 py-5 p-6"
-//             >
-//               Submit Application</Button>
-//           </div>
-//         </>
-        
-
-//         }
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-// components/LoanForm.tsx
-"use client";
 
 import { useState, useEffect } from "react"; // Import useEffect for potential future use or cleanup
 import { Input } from "@/components/ui/input";
@@ -297,9 +36,6 @@ const typeOfLoanOptions = [ // Renamed to avoid conflict with state or potential
 ];
 
 export default function ApplyLoan() {
-  // Original states - some are now managed by formData
-  // const [isOpen, setIsOpen] = useState(false); // No longer needed for shadcn Select
-  // const [isLoanTypeOpen, setIsLoanTypeOpen] = useState(false); // No longer needed for shadcn Select
   const [isStepOne, setIsStepOne] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [estimatedEMI, setEstimatedEMI] = useState<number>(0)
@@ -315,10 +51,7 @@ export default function ApplyLoan() {
     interestRate: "",
   });
 
-  // Derived state to easily access selected loan purpose details
-  // const selectedPurpose = typeOfLoanOptions.find(
-  //   (loan) => loan.type === formData.purpose
-  // );
+  
   useEffect(() => {
   if (loading) {
     // Still loading the user, do nothing yet
@@ -372,7 +105,7 @@ export default function ApplyLoan() {
   return { emi: Number(emi.toFixed(2)), schedule };
 }
 
-  // Validation function
+  
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.loanAmount.trim() || isNaN(Number(formData.loanAmount))) {
@@ -391,18 +124,16 @@ export default function ApplyLoan() {
   };
 
   const handleNextStep = (e: React.FormEvent) => {
-    e.preventDefault(); // Prevent default form submission
+    e.preventDefault(); 
     if (validateForm()) {
-      setIsStepOne(false); // Only navigate to next step if validation passes
+      setIsStepOne(false); 
       const emiSchedule = generateEMISchedule(Number(formData.loanAmount), Number(formData.interestRate), Number(formData.repaymentTerm))
       setEstimatedEMI(emiSchedule.emi);
     }
   };
 
   const handleSubmitApplication = async (e: React.FormEvent) => {
-    e.preventDefault(); // Prevent default form submission
-    // Here you would typically send your formData to a backend API
-    // console.log("Submitting application with data:", formData);
+    e.preventDefault();
 
     const loanRequestResponse = await borrower_loanRequest({
         "user_name":user?.profile?.name || "user",
@@ -430,13 +161,6 @@ export default function ApplyLoan() {
     // After submission, you might want to reset the form or show a confirmation.
   };
 
-  // const getInitials = (name: string) => {
-  //   if (!name) return "U"; // fallback for "User"
-  //   const parts = name.trim().split(" ");
-  //   if (parts.length === 1) return parts[0][0].toUpperCase();
-  //   return parts[0][0].toUpperCase() + parts[parts.length - 1][0].toUpperCase();
-  // };
-
   return (
     <div className="w-full mx-auto flex">
       {/* Step Indicator (Sidebar is assumed to be a separate component) */}
@@ -445,17 +169,7 @@ export default function ApplyLoan() {
       <div className="flex-grow p-4 bg-white">
         {/* Header */}
         <Navbar />
-        {/* <div className="flex justify-between items-center">
-          <div className="flex flex-col">
-            <h1 className="text-2xl font-bold mb-2">Hi {user?.profile?.name || "User"}</h1>
-            <p>Welcome back, here’s your loan overview</p>
-          </div>
-          <div className="p-1 rounded-[150px] flex items-center space-x-2 min-w-[200px] bg-[#F9FAFB]">
-            
-            <h1 className="rounded-full text-white bg-black m-[2px] w-8 h-8 flex items-center justify-center">{getInitials(user?.profile?.name || "User")}</h1>
-            <p className="ml-2">{user?.profile?.name || "User"}</p>
-          </div>
-        </div> */}
+        
 
         {/* Stepper UI - Replaced with a simplified inline version matching your original UI */}
         <div className="flex flex-col h-24 w-full mt-2">

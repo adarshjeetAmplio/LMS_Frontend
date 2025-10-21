@@ -30,9 +30,9 @@ export type IEMI = {
   total_amount: number;
   status: 'unpaid' | 'paid' | 'overdue'; // Enum for the status
   paid_date?: string | null; // Optional, null allowed, string for date format
-  overdueDays: number;
-  penaltyAmount: number;
-  createdAt: string; // ISO date string
+  overdue_days: number;
+  penalty_amount: number;
+  created_at: string; // ISO date string
 
   // Relationships
   payments: IPayment[] | null; // Assuming Payment is another interface defined elsewhere

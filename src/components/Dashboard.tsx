@@ -224,7 +224,7 @@ export default function Dashboard() {
                   </div>
                   <p
         className="mt-2 cursor-pointer text-[var(--primary)]"
-        
+        onClick={()=> navigate("/repayment")}
       >
         Repayments
       </p>
@@ -542,7 +542,7 @@ const RepaymentItem = ({
 
         {/* </div> */}
         <div className={`w-full rounded-2xl overflow-hidden z-10m-0 ${
-    checkDate(item.due_date).red ? "border border-[#FF3E3E]" : "border border-[var(--secondary)]"
+    checkDate(item.due_date).red ? "border border-[#FF3E3E]" : "border border-[#EAEAEA]"
   }`}>
           <div className="flex min-h-12 justify-between items-center p-2">
             <span>IDFC First Bank</span>

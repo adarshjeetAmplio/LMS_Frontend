@@ -124,17 +124,6 @@ export default function Signup({setContextMobile}:{setContextMobile:React.Dispat
 
   const navigate = useNavigate();
 
-  // const validateData = () => {
-  //   const newErrors: Record<string, string> = {};
-  //   if (!mobileNumber.trim() || isNaN(Number(mobileNumber))) {
-  //     newErrors.mobileError = "Mobile is required and enter correct number.";
-  //   }
-  //   if (refralCode && (refralCode.length < 6 || refralCode.length > 6) ) {
-  //     newErrors.refralCodeError = "Please enter 6 digit refral code.";
-  //   }
-  //   setErrors(newErrors);
-  //   return Object.keys(newErrors).length === 0;
-  // };
   const validateData = () => {
   const newErrors: Record<string, string> = {};
 

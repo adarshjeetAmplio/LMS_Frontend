@@ -12,8 +12,7 @@ import { X } from "lucide-react";
 import React, { useRef } from "react";
 // import { otpVerification } from "../common/api";
 import { useAuth } from "@/context/borrower-context";
-import toast from "react-hot-toast";
-// import { useEmailOrPhone } from "@/context/payload";
+// import toast from "react-hot-toast";
 type LoginProps = {
   contextIdentifier: string;
 };
